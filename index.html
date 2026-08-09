@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#20303f;font-family:Roboto,system-ui,sans-serif;font-size:16px;font-weight:400;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--p-t)}
+button,input,select{font-family:inherit;font-size:16px;font-weight:400}
+[data-theme="light"]{--p:#F4E409;--p-d:#D8C907;--p-t:#8A7F04;--on-p:#10263D;--s:#10263D;--s-l:#1E4870;--bg:#F1F4F7;--su:#FFFFFF;--su2:#E9EEF3;--su3:#DDE5ED;--tx:#10263D;--tx2:#4A6178;--bd:#D7E0E9;--ok:#12694A;--wn:#8A5300;--er:#A3231C;--sh:0 1px 2px rgba(16,38,61,.07),0 3px 10px rgba(16,38,61,.06)}
+[data-theme="dark"]{--p:#F4E409;--p-d:#C9BC06;--p-t:#F4E409;--on-p:#10263D;--s:#16324F;--s-l:#24558A;--bg:#0B1521;--su:#122233;--su2:#19304657;--su3:#20394F;--tx:#E8EEF4;--tx2:#9FB3C6;--bd:#24384E;--ok:#45C287;--wn:#E9A93A;--er:#F2857E;--sh:0 1px 2px rgba(0,0,0,.4),0 3px 12px rgba(0,0,0,.3)}
+[data-theme="dark"]{--su2:#193046;--su3:#20394F}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes sh{from{background-position:-300px 0}to{background-position:300px 0}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+::-webkit-scrollbar{height:6px;width:6px}::-webkit-scrollbar-thumb{background:#8894a3;border-radius:6px}
+</style>
+</helmet>
+
+<div dir="{{ dir }}" data-theme="{{ theme }}" style="background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding-bottom:0">
+
+<div style="position:sticky;top:0;z-index:90;width:100%;background:var(--s);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px">
+<span style="font-weight:700;font-size:16px;letter-spacing:.02em;color:var(--p)">PDP LAB</span>
+<span style="font-size:16px;color:#B9C9DA">{{ pTitle }}</span>
+<span style="flex:1 1 40px"></span>
+<button onClick="{{ toggleTheme }}" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-weight:500;cursor:pointer">{{ themeLabel }}</button>
+<select value="{{ loc }}" onChange="{{ setLoc }}" style="min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:var(--s-l);color:#fff;font-weight:500">
+<option value="tr-TR">🇹🇷 Türkçe · ₺</option>
+<option value="en-US">🇺🇸 English · $</option>
+<option value="ar-SA">🇸🇦 العربية · ر.س</option>
+<option value="de-DE">🇩🇪 Deutsch · €</option>
+</select>
+<select value="{{ w }}" onChange="{{ setW }}" style="min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:var(--s-l);color:#fff;font-weight:500">
+<option value="320">320 native</option>
+<option value="390">390 mobile</option>
+<option value="768">768 tablet</option>
+<option value="1280">1280 desktop</option>
+</select>
+<button onClick="{{ toggleMode }}" style="min-height:44px;padding:0 14px;border-radius:10px;border:none;background:var(--p);color:var(--on-p);font-weight:700;cursor:pointer">{{ modeLabel }}</button>
+</div>
+<div style="display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="12">
+<button onClick="{{ c.on }}" style="{{ c.st }}">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="width:100%;max-width:{{ stageW }}px;background:var(--bg);box-shadow:0 0 0 1px var(--bd)">
+
+<header style="position:relative;z-index:40">
+<div style="background:var(--s);color:#E4ECF4;display:flex;align-items:center;gap:10px;padding:6px 12px;overflow-x:auto;white-space:nowrap">
+<span style="font-size:16px;color:#A9BED2">{{ t.shipTo }}</span>
+<strong style="font-size:16px;font-weight:500;color:var(--p)">{{ t.country }}</strong>
+<span style="width:1px;height:18px;background:rgba(255,255,255,.2)"></span>
+<span style="font-size:16px;color:#A9BED2">{{ locShort }} · {{ cur }}</span>
+<span style="width:1px;height:18px;background:rgba(255,255,255,.2)"></span>
+<span style="font-size:16px;font-weight:500;background:var(--p);color:var(--on-p);border-radius:8px;padding:2px 8px">{{ modeBadge }}</span>
+<span style="flex:1"></span>
+<span style="font-size:16px;color:#A9BED2">{{ t.help }}</span>
+</div>
+
+<div style="background:var(--su);border-bottom:1px solid var(--bd);padding:10px 12px;display:flex;align-items:center;gap:10px">
+<button style="min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--bd);background:var(--su2);color:var(--tx);font-size:18px;cursor:pointer">☰</button>
+<div style="display:flex;flex-direction:column;line-height:1">
+<span style="font-weight:900;font-size:20px;color:var(--tx);letter-spacing:-.02em">ANADOLU<span style="color:var(--p-t)">.</span></span>
+<span style="font-weight:400;font-size:16px;color:var(--tx2);margin-top:2px">marketplace</span>
+</div>
+<span style="flex:1"></span>
+<button style="min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--bd);background:var(--su2);color:var(--tx);font-size:18px;cursor:pointer">♡</button>
+<button style="min-width:44px;min-height:44px;border-radius:10px;border:none;background:var(--p);color:var(--on-p);font-size:18px;font-weight:700;cursor:pointer">⛒</button>
+</div>
+
+<div style="background:var(--su);padding:0 12px 10px;display:flex;gap:8px;align-items:center">
+<div style="flex:1;display:flex;align-items:center;gap:8px;background:var(--su2);border:1px solid var(--bd);border-radius:999px;padding:0 14px;min-height:48px">
+<span style="color:var(--tx2);font-size:18px">⌕</span>
+<input value="{{ t.searchPh }}" readonly style="flex:1;min-width:0;border:none;background:transparent;color:var(--tx);outline:none;font-size:16px">
+<span style="color:var(--tx2);font-size:18px">◉</span>
+</div>
+</div>
+
+<div style="background:var(--su2);border-block:1px solid var(--bd);display:flex;gap:14px;overflow-x:auto;white-space:nowrap;padding:10px 12px">
+<sc-for list="{{ depts }}" as="d" hint-placeholder-count="6">
+<span style="font-size:16px;font-weight:500;color:var(--tx)">{{ d }}</span>
+</sc-for>
+</div>
+
+<div style="background:var(--su);padding:8px 12px;display:flex;gap:6px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:16px;color:var(--tx2);border-bottom:1px solid var(--bd)">
+<span>{{ t.home }}</span><span>{{ sep }}</span><span>{{ t.crumb1 }}</span><span>{{ sep }}</span><span>{{ t.crumb2 }}</span><span>{{ sep }}</span><strong style="font-weight:500;color:var(--tx)">ZX-9400</strong>
+</div>
+
+<div style="position:sticky;top:0;background:var(--su);border-bottom:2px solid var(--bd);display:flex;gap:2px;overflow-x:auto">
+<sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="5">
+<button onClick="{{ tb.on }}" style="{{ tb.st }}">{{ tb.label }}</button>
+</sc-for>
+</div>
+</header>
+
+<main style="animation:fu .32s cubic-bezier(.2,.8,.2,1) both">
+
+<sc-if value="{{ isP1 }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:0;align-items:flex-start">
+<section style="flex:1 1 320px;min-width:0;background:var(--su);padding:12px">
+<div style="position:relative;border-radius:12px;overflow:hidden;background:var(--su2);border:1px solid var(--bd)">
+<div style="aspect-ratio:1/1;position:relative;background:var(--su2);overflow:hidden">
+<sc-if value="{{ isImg }}" hint-placeholder-val="{{ true }}">
+<img src="{{ heroUrl }}" alt="{{ p.title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"/>
+</sc-if>
+<sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+<video src="{{ videoUrl }}" poster="{{ posterUrl }}" autoPlay="{{ TRUE }}" muted="{{ TRUE }}" loop="{{ TRUE }}" playsInline="{{ TRUE }}" controls="{{ TRUE }}" style="width:100%;height:100%;object-fit:cover;display:block;background:#000"></video>
+</sc-if>
+<sc-if value="{{ is3d }}" hint-placeholder-val="{{ false }}">
+<iframe title="ZX-9400 3D" src="{{ model3dUrl }}" allow="autoplay;fullscreen;xr-spatial-tracking" allowFullScreen="{{ TRUE }}" style="width:100%;height:100%;border:0;display:block;background:#0d1e30"></iframe>
+</sc-if>
+<span style="position:absolute;inset-block-end:10px;inset-inline-start:10px;background:var(--s);color:#fff;border-radius:8px;padding:4px 10px;font-size:16px;font-weight:500;pointer-events:none">{{ imgLabel }}</span>
+<span style="position:absolute;inset-block-start:10px;inset-inline-start:10px;background:var(--p);color:var(--on-p);border-radius:8px;padding:4px 10px;font-size:16px;font-weight:700;pointer-events:none">%{{ discount }}</span>
+<sc-if value="{{ isImg }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ prevImg }}" style="position:absolute;inset-inline-start:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:10px;border:1px solid var(--bd);background:var(--su);color:var(--tx);cursor:pointer;font-size:18px">{{ arrowPrev }}</button>
+<button onClick="{{ nextImg }}" style="position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:10px;border:1px solid var(--bd);background:var(--su);color:var(--tx);cursor:pointer;font-size:18px">{{ arrowNext }}</button>
+</sc-if>
+</div>
+</div>
+<div style="display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px">
+<sc-for list="{{ thumbs }}" as="th" hint-placeholder-count="6">
+<button onClick="{{ th.on }}" style="{{ th.st }}">{{ th.label }}</button>
+</sc-for>
+</div>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+<sc-for list="{{ mediaTabs }}" as="mt" hint-placeholder-count="4">
+<button onClick="{{ mt.on }}" style="{{ mt.st }}">{{ mt.label }}</button>
+</sc-for>
+</div>
+</section>
+
+<section style="flex:1 1 320px;min-width:0;padding:12px;display:flex;flex-direction:column;gap:12px">
+<div style="background:var(--su);border:1px solid var(--bd);border-radius:12px;padding:16px;box-shadow:var(--sh)">
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+<span style="font-size:16px;font-weight:700;background:var(--p);color:var(--on-p);border-radius:8px;padding:3px 8px">{{ t.bestseller }}</span>
+<span style="font-size:16px;font-weight:500;border:1px solid var(--ok);color:var(--ok);border-radius:8px;padding:3px 8px">{{ t.verified }}</span>
+</div>
+<h1 style="margin:0;font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-.01em">{{ p.title }}</h1>
+<div style="display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap">
+<span style="font-size:16px;font-weight:700;color:var(--p-t)">★ {{ p.rating }}</span>
+<span style="font-size:16px;color:var(--tx2)">{{ reviewsLabel }}</span>
+<span style="font-size:16px;color:var(--tx2)">·</span>
+<span style="font-size:16px;color:var(--tx2)">{{ soldLabel }}</span>
+</div>
+<div style="height:1px;background:var(--bd);margin:14px 0"></div>
+<div style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap">
+<span style="font-size:36px;font-weight:700;letter-spacing:-.03em;line-height:1">{{ price }}</span>
+<span style="font-size:16px;color:var(--tx2);text-decoration:line-through">{{ listPrice }}</span>
+</div>
+<p style="margin:6px 0 0;font-size:16px;color:var(--tx2)">{{ t.taxNote }} · {{ unitLabel }}</p>
+<div style="margin-top:12px;background:var(--su2);border-radius:12px;padding:12px">
+<p style="margin:0 0 8px;font-size:16px;font-weight:500">{{ t.tiers }}</p>
+<sc-for list="{{ tiers }}" as="tr" hint-placeholder-count="3">
+<div style="{{ tr.st }}"><span>{{ tr.qty }}</span><strong style="font-weight:700">{{ tr.price }}</strong></div>
+</sc-for>
+</div>
+</div>
+
+<div style="background:var(--su);border:1px solid var(--bd);border-radius:12px;padding:16px;box-shadow:var(--sh)">
+<p style="margin:0 0 10px;font-size:16px;font-weight:500">{{ t.color }}: <span style="color:var(--tx2);font-weight:400">{{ variant }}</span></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{ variants }}" as="v" hint-placeholder-count="3">
+<button onClick="{{ v.on }}" style="{{ v.st }}">{{ v.label }}</button>
+</sc-for>
+</div>
+<p style="margin:14px 0 10px;font-size:16px;font-weight:500">{{ t.qty }}</p>
+<div style="display:flex;align-items:center;gap:10px">
+<button onClick="{{ dec }}" style="width:48px;height:48px;border-radius:10px;border:1px solid var(--bd);background:var(--su2);color:var(--tx);font-size:20px;font-weight:500;cursor:pointer">−</button>
+<span style="min-width:56px;text-align:center;font-size:20px;font-weight:700">{{ qty }}</span>
+<button onClick="{{ inc }}" style="width:48px;height:48px;border-radius:10px;border:1px solid var(--bd);background:var(--su2);color:var(--tx);font-size:20px;font-weight:500;cursor:pointer">+</button>
+<span style="font-size:16px;color:var(--tx2)">{{ stockLabel }}</span>
+</div>
+<div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;background:var(--su2);border-radius:10px;padding:12px">
+<span style="font-size:16px;color:var(--tx2)">{{ t.total }}</span>
+<strong style="font-size:22px;font-weight:700">{{ total }}</strong>
+</div>
+</div>
+
+<div style="background:var(--su);border:1px solid var(--bd);border-radius:12px;padding:16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:10px;align-items:flex-start">
+<span style="font-size:18px">⛟</span>
+<div><p style="margin:0;font-size:16px;font-weight:500">{{ t.delivery }}: {{ deliveryDate }}</p><p style="margin:2px 0 0;font-size:16px;color:var(--tx2)">{{ t.freeShip }} · {{ t.fromCity }}</p></div>
+</div>
+<div style="height:1px;background:var(--bd)"></div>
+<div style="display:flex;gap:10px;align-items:flex-start">
+<span style="font-size:18px">↺</span>
+<div><p style="margin:0;font-size:16px;font-weight:500">{{ t.returns }}</p><p style="margin:2px 0 0;font-size:16px;color:var(--tx2)">{{ t.warranty }}</p></div>
+</div>
+<div style="height:1px;background:var(--bd)"></div>
+<div style="display:flex;gap:10px;align-items:flex-start">
+<span style="font-size:18px">⛨</span>
+<div><p style="margin:0;font-size:16px;font-weight:500">{{ t.secure }}</p><p style="margin:2px 0 0;font-size:16px;color:var(--tx2)">{{ t.customs }}</p></div>
+</div>
+</div>
+
+<div style="background:var(--su);border:1px solid var(--bd);border-radius:12px;padding:16px;box-shadow:var(--sh)">
+<div style="display:flex;gap:12px;align-items:center">
+<div style="width:48px;height:48px;border-radius:12px;background:var(--s);color:var(--p);display:grid;place-items:center;font-weight:700;font-size:18px">AO</div>
+<div style="flex:1;min-width:0">
+<p style="margin:0;font-size:16px;font-weight:500">{{ p.seller }}</p>
+<p style="margin:2px 0 0;font-size:16px;color:var(--tx2)">{{ sellerMeta }}</p>
+</div>
+<button style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--s);background:transparent;color:var(--tx);font-weight:500;cursor:pointer">{{ t.contact }}</button>
+</div>
+</div>
+</section>
+</div>
+
+<section style="padding:12px">
+<div style="background:var(--su);border:1px solid var(--bd);border-radius:12px;padding:16px;box-shadow:var(--sh)">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+<span style="width:28px;height:28px;border-radius:8px;background:var(--p);color:var(--on-p);display:grid;place-items:center;font-weight:700;font-size:16px">AI</span>
+<h2 style="margin:0;font-size:18px;font-weight:700">{{ t.aiTitle }}</h2>
+</div>
+<p style="margin:0 0 12px;font-size:16px;color:var(--tx2);line-height:1.5">{{ aiSummary }}</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{ aiChips }}" as="a" hint-placeholder-count="4">
+<button onClick="{{ a.on }}" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--bd);background:var(--su2);color:var(--tx);font-size:16px;font-weight:400;cursor:pointer">{{ a.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ aiAnswer }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:12px;border-inline-start:3px solid var(--p);background:var(--su2);border-radius:10px;padding:12px;font-size:16px;line-height:1.5;animation:fu .24s both">{{ aiAnswer }}</div>
+</sc-if>
+</div>
+</section>
+
+<section style="padding:0 12px 12px">
+<div style="background:var(--su);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--sh);overflow:hidden">
+<h2 style="margin:0;padding:14px 16px;font-size:18px;font-weight:700;border-bottom:1px solid var(--bd)">{{ t.specs }}</h2>
+<sc-for list="{{ specs }}" as="s" hint-placeholder-count="8">
+<div style="display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--bd)">
+<span style="flex:0 0 45%;font-size:16px;color:var(--tx2)">{{ s.k }}</span>
+<span style="flex:1;font-size:16px;font-weight:500">{{ s.v }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="padding:0 12px 12px">
+<div style="background:var(--su);border:1px solid var(--bd);border-radius:12px;padding:16px;box-shadow:var(--sh)">
+<h2 style="margin:0 0 12px;font-size:18px;font-weight:700">{{ t.reviews }}</h2>
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+<div style="text-align:center">
+<div style="font-size:36px;font-weight:700;line-height:1">{{ p.rating }}</div>
+<div style="font-size:16px;color:var(--p-t);font-weight:500">★★★★★</div>
+<div style="font-size:16px;color:var(--tx2)">{{ reviewsLabel }}</div>
+</div>
+<div style="flex:1;min-width:160px;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:8px">
+<span style="font-size:16px;color:var(--tx2);width:22px">{{ b.n }}</span>
+<div style="flex:1;height:10px;border-radius:8px;background:var(--su2);overflow:hidden"><div style="{{ b.st }}"></div></div>
+<span style="font-size:16px;color:var(--tx2);width:44px;text-align:end">{{ b.pct }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+<sc-for list="{{ aspects }}" as="asp" hint-placeholder-count="5">
+<span style="font-size:16px;font-weight:500;border:1px solid var(--bd);background:var(--su2);border-radius:8px;padding:6px 10px">{{ asp }}</span>
+</sc-for>
+</div>
+<sc-for list="{{ reviewList }}" as="r" hint-placeholder-count="2">
+<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--bd)">
+<div style="display:flex;gap:8px;align-items:center"><strong style="font-size:16px;font-weight:500">{{ r.who }}</strong><span style="font-size:16px;color:var(--p-t)">{{ r.stars }}</span><span style="font-size:16px;color:var(--tx2)">{{ r.when }}</span></div>
+<p style="margin:6px 0 0;font-size:16px;line-height:1.5;color:var(--tx)">{{ r.text }}</p>
+<span style="display:inline-block;margin-top:6px;font-size:16px;color:var(--tx2);border:1px dashed var(--bd);border-radius:8px;padding:2px 8px">{{ r.mt }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isP2 }}" hint-placeholder-val="{{ false }}">
+<section style="padding:12px;display:flex;flex-direction:column;gap:12px">
+<div style="background:var(--s);color:#fff;border-radius:12px;padding:16px">
+<p style="margin:0;font-size:16px;color:var(--p);font-weight:500;letter-spacing:.08em">{{ t.tradeDesk }}</p>
+<h1 style="margin:6px 0 0;font-size:22px;font-weight:700;line-height:1.25">{{ p.title }}</h1>
+<div style="margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.14);aspect-ratio:16/9;background:#0d1e30">
+<img src="{{ heroUrl }}" alt="{{ p.title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"/>
+</div>
+<div style="display:flex;gap:16px;margin-top:12px;flex-wrap:wrap">
+<div><div style="font-size:16px;color:#A9BED2">{{ t.moq }}</div><div style="font-size:20px;font-weight:700;color:var(--p)">{{ moqLabel }}</div></div>
+<div><div style="font-size:16px;color:#A9BED2">{{ t.leadTime }}</div><div style="font-size:20px;font-weight:700">12-18 {{ t.days }}</div></div>
+<div><div style="font-size:16px;color:#A9BED2">Incoterm</div><div style="font-size:20px;font-weight:700">FOB İzmir</div></div>
+</div>
+</div>
+<div style="background:var(--su);border:1px solid var(--bd);border-radius:12px;padding:16px;box-shadow:var(--sh)">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:16px;color:var(--tx2)">{{ t.qty }}</span><strong style="font-size:20px;font-weight:700">{{ qty }} {{ t.pcs }}</strong></div>
+<input type="range" min="2" max="5000" value="{{ qty }}" onChange="{{ setQty }}" style="width:100%;margin-top:10px;accent-color:var(--p);height:44px">
+<div style="display:flex;justify-content:space-between;font-size:16px;color:var(--tx2)"><span>2</span><span>5.000</span></div>
+<div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div style="background:var(--su2);border-radius:10px;padding:12px"><div style="font-size:16px;color:var(--tx2)">{{ t.unitPrice }}</div><div style="font-size:22px;font-weight:700;color:var(--tx)">{{ tierPrice }}</div></div>
+<div style="background:var(--p);color:var(--on-p);border-radius:10px;padding:12px"><div style="font-size:16px;font-weight:500">{{ t.total }}</div><div style="font-size:22px;font-weight:700">{{ tierTotal }}</div></div>
+</div>
+<p style="margin:10px 0 0;font-size:16px;color:var(--ok);font-weight:500">{{ savingLabel }}</p>
+</div>
+<div style="background:var(--su);border:1px solid var(--bd);border-radius:12px;overflow:hidden;box-shadow:var(--sh)">
+<div style="display:flex;background:var(--su2);font-size:16px;font-weight:500;color:var(--tx2)"><span style="flex:1;padding:10px 12px">{{ t.qtyRange }}</span><span style="flex:1;padding:10px 12px;text-align:end">{{ t.unitPrice }}</span></div>
+<sc-for list="{{ tiers }}" as="tr" hint-placeholder-count="4">
+<div style="{{ tr.rowSt }}"><span style="flex:1;font-size:16px">{{ tr.qty }}</span><strong style="flex:1;text-align:end;font-size:16px;font-weight:700">{{ tr.price }}</strong></div>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<button style="min-height:52px;border-radius:10px;border:1px solid var(--s);background:var(--su);color:var(--tx);font-size:16px;font-weight:700;cursor:pointer">{{ t.sample }}</button>
+<button style="min-height:52px;border-radius:10px;border:none;background:var(--p);color:var(--on-p);font-size:16px;font-weight:700;cursor:pointer">{{ t.rfq }}</button>
+</div>
+<div style="background:var(--su);border:1px solid var(--bd);border-radius:12px;padding:16px">
+<h2 style="margin:0 0 10px;font-size:18px;font-weight:700">{{ t.supplierAudit }}</h2>
+<sc-for list="{{ audit }}" as="a" hint-placeholder-count="4">
+<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)"><span style="color:var(--ok);font-weight:700">✓</span><span style="flex:1;font-size:16px">{{ a.k }}</span><span style="font-size:16px;color:var(--tx2)">{{ a.v }}</span></div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isP3 }}" hint-placeholder-val="{{ false }}">
+<section style="scroll-snap-type:y mandatory;max-height:720px;overflow-y:auto">
+<sc-for list="{{ story }}" as="s" hint-placeholder-count="4">
+<div style="{{ s.st }}">
+<span style="font-size:16px;font-weight:700;letter-spacing:.12em;color:var(--p-t)">{{ s.kicker }}</span>
+<h2 style="margin:10px 0 0;font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.02em">{{ s.title }}</h2>
+<p style="margin:12px 0 0;font-size:18px;line-height:1.55;color:var(--tx2);max-width:34ch">{{ s.body }}</p>
+<div style="{{ s.artSt }}"></div>
+<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+<span style="font-size:16px;font-weight:500;border-radius:8px;padding:6px 10px;background:var(--su2);border:1px solid var(--bd)">{{ s.stat }}</span>
+<span style="font-size:16px;font-weight:500;border-radius:8px;padding:6px 10px;background:var(--p);color:var(--on-p)">{{ s.stat2 }}</span>
+</div>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{ isP4 }}" hint-placeholder-val="{{ false }}">
+<section style="padding:12px;display:flex;flex-direction:column;gap:10px">
+<div style="border-radius:12px;overflow:hidden;border:1px solid var(--bd);aspect-ratio:16/9;background:var(--su2);box-shadow:var(--sh)">
+<img src="{{ heroUrl }}" alt="{{ p.title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"/>
+</div>
+<div style="display:flex;gap:8px;overflow-x:auto">
+<sc-for list="{{ specGroups }}" as="g" hint-placeholder-count="4">
+<button onClick="{{ g.on }}" style="{{ g.st }}">{{ g.label }}</button>
+</sc-for>
+</div>
+<div style="background:var(--su);border:1px solid var(--bd);border-radius:12px;overflow:hidden;font-family:Roboto Mono,monospace">
+<div style="display:flex;background:var(--s);color:#fff;font-size:16px;font-weight:500"><span style="flex:1.2;padding:10px">{{ t.param }}</span><span style="flex:1;padding:10px">ZX-9400</span><span style="flex:1;padding:10px;color:var(--p)">ZX-7200</span></div>
+<sc-for list="{{ grid }}" as="r" hint-placeholder-count="10">
+<div style="{{ r.st }}"><span style="flex:1.2;font-size:16px;color:var(--tx2)">{{ r.k }}</span><span style="flex:1;font-size:16px;font-weight:500">{{ r.a }}</span><span style="flex:1;font-size:16px;color:var(--tx2)">{{ r.b }}</span></div>
+</sc-for>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+<div style="flex:1 1 100px;background:var(--su);border:1px solid var(--bd);border-radius:12px;padding:12px">
+<div style="font-size:16px;color:var(--tx2)">{{ k.l }}</div>
+<div style="font-size:22px;font-weight:700;margin-top:2px">{{ k.v }}</div>
+<div style="height:6px;border-radius:8px;background:var(--su2);margin-top:8px;overflow:hidden"><div style="{{ k.st }}"></div></div>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isP5 }}" hint-placeholder-val="{{ false }}">
+<section style="padding:12px;display:flex;flex-direction:column;gap:10px;min-height:520px">
+<sc-for list="{{ chat }}" as="m" hint-placeholder-count="4">
+<div style="{{ m.st }}">{{ m.text }}</div>
+</sc-for>
+<sc-if value="{{ chatCard }}" hint-placeholder-val="{{ false }}">
+<div style="background:var(--su);border:1px solid var(--bd);border-radius:12px;padding:14px;box-shadow:var(--sh);animation:fu .24s both">
+<div style="display:flex;gap:12px;align-items:center">
+<div style="width:56px;height:56px;border-radius:12px;overflow:hidden;background:var(--su2);flex:0 0 auto"><img src="{{ cardThumb }}" alt="{{ p.title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"/></div>
+<div style="flex:1;min-width:0"><p style="margin:0;font-size:16px;font-weight:500">{{ p.title }}</p><p style="margin:4px 0 0;font-size:20px;font-weight:700">{{ price }}</p></div>
+</div>
+<button style="width:100%;margin-top:12px;min-height:48px;border-radius:10px;border:none;background:var(--p);color:var(--on-p);font-size:16px;font-weight:700;cursor:pointer">{{ t.addCart }}</button>
+</div>
+</sc-if>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
+<sc-for list="{{ askChips }}" as="a" hint-placeholder-count="4">
+<button onClick="{{ a.on }}" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--bd);background:var(--su);color:var(--tx);font-size:16px;cursor:pointer">{{ a.label }}</button>
+</sc-for>
+</div>
+<div style="display:flex;gap:8px;align-items:center;background:var(--su);border:1px solid var(--bd);border-radius:999px;padding:0 8px 0 16px;min-height:52px">
+<input value="{{ t.aiPh }}" readonly style="flex:1;min-width:0;border:none;background:transparent;color:var(--tx2);outline:none">
+<button style="width:44px;height:44px;border-radius:999px;border:none;background:var(--p);color:var(--on-p);font-size:18px;font-weight:700;cursor:pointer">↑</button>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isP6 }}" hint-placeholder-val="{{ false }}">
+<section style="position:relative;background:var(--su2);min-height:640px;overflow:hidden">
+<div style="height:360px;background:var(--su3);overflow:hidden">
+<img src="{{ heroUrl }}" alt="{{ p.title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"/>
+</div>
+<div style="{{ sheetSt }}">
+<button onClick="{{ cycleSheet }}" style="width:100%;background:transparent;border:none;padding:10px 0 6px;cursor:pointer"><span style="display:block;width:44px;height:5px;border-radius:8px;background:var(--bd);margin:0 auto"></span></button>
+<div style="padding:0 16px 20px">
+<h1 style="margin:0;font-size:20px;font-weight:700;line-height:1.3">{{ p.title }}</h1>
+<div style="display:flex;align-items:center;gap:10px;margin-top:8px"><span style="font-size:28px;font-weight:700">{{ price }}</span><span style="font-size:16px;color:var(--p-t);font-weight:500">★ {{ p.rating }}</span></div>
+<p style="margin:10px 0 0;font-size:16px;color:var(--tx2)">{{ sheetHint }}</p>
+<div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ sheetRows }}" as="r" hint-placeholder-count="4">
+<div style="display:flex;justify-content:space-between;background:var(--su2);border-radius:10px;padding:12px"><span style="font-size:16px;color:var(--tx2)">{{ r.k }}</span><strong style="font-size:16px;font-weight:500">{{ r.v }}</strong></div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isP7 }}" hint-placeholder-val="{{ false }}">
+<section style="padding:12px 0">
+<div style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 12px">
+<sc-for list="{{ deck }}" as="d" hint-placeholder-count="5">
+<div style="{{ d.st }}">
+<span style="font-size:16px;font-weight:700;letter-spacing:.1em;color:var(--p-t)">{{ d.n }}</span>
+<h2 style="margin:8px 0 0;font-size:22px;font-weight:700;line-height:1.2">{{ d.title }}</h2>
+<div style="{{ d.artSt }}"></div>
+<p style="margin:12px 0 0;font-size:16px;line-height:1.5;color:var(--tx2)">{{ d.body }}</p>
+<span style="margin-top:auto;font-size:16px;font-weight:500;color:var(--tx)">{{ d.foot }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;gap:6px;justify-content:center;margin-top:12px">
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><span style="{{ d.st }}"></span></sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isP8 }}" hint-placeholder-val="{{ false }}">
+<section style="padding:12px">
+<div style="display:flex;gap:10px">
+<sc-for list="{{ compare }}" as="c" hint-placeholder-count="2">
+<div style="{{ c.st }}">
+<div style="aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--su2);margin-bottom:10px"><img src="{{ c.img }}" alt="{{ c.name }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"/></div>
+<p style="margin:0;font-size:16px;font-weight:500;line-height:1.3">{{ c.name }}</p>
+<p style="margin:6px 0 0;font-size:22px;font-weight:700">{{ c.price }}</p>
+<span style="{{ c.badgeSt }}">{{ c.badge }}</span>
+</div>
+</sc-for>
+</div>
+<div style="margin-top:12px;background:var(--su);border:1px solid var(--bd);border-radius:12px;overflow:hidden">
+<sc-for list="{{ cmpRows }}" as="r" hint-placeholder-count="7">
+<div style="{{ r.st }}">
+<span style="flex:1.1;font-size:16px;color:var(--tx2)">{{ r.k }}</span>
+<span style="flex:1;font-size:16px;font-weight:500;text-align:center">{{ r.a }}</span>
+<span style="flex:1;font-size:16px;text-align:center;color:var(--tx2)">{{ r.b }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isP9 }}" hint-placeholder-val="{{ false }}">
+<section style="background:var(--s);color:#fff">
+<div style="position:relative;aspect-ratio:4/5;background:#0d1e30;overflow:hidden">
+<video src="{{ videoUrl }}" poster="{{ posterUrl }}" autoPlay="{{ TRUE }}" muted="{{ TRUE }}" loop="{{ TRUE }}" playsInline="{{ TRUE }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></video>
+<span style="position:absolute;inset-block-start:12px;inset-inline-start:12px;background:var(--er);color:#fff;border-radius:8px;padding:4px 10px;font-size:16px;font-weight:700;animation:pl 1.6s infinite">● {{ t.live }}</span>
+<span style="position:absolute;inset-block-start:12px;inset-inline-end:12px;background:rgba(0,0,0,.5);border-radius:8px;padding:4px 10px;font-size:16px;font-weight:500">{{ viewers }}</span>
+<div style="position:absolute;inset-block-end:12px;inset-inline-start:12px;inset-inline-end:12px;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ liveChat }}" as="m" hint-placeholder-count="3">
+<span style="font-size:16px;background:rgba(0,0,0,.45);border-radius:8px;padding:6px 10px;align-self:flex-start"><strong style="font-weight:500;color:var(--p)">{{ m.who }}</strong> {{ m.text }}</span>
+</sc-for>
+</div>
+</div>
+<div style="padding:14px 12px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px;color:#A9BED2">{{ t.flashEnds }}</span><strong style="font-size:20px;font-weight:700;color:var(--p);font-family:Roboto Mono,monospace">{{ countdown }}</strong></div>
+<div><div style="height:10px;border-radius:8px;background:rgba(255,255,255,.15);overflow:hidden"><div style="height:100%;width:68%;background:var(--p)"></div></div><p style="margin:6px 0 0;font-size:16px;color:#A9BED2">{{ soldPct }}</p></div>
+<div style="display:flex;gap:10px;align-items:baseline"><span style="font-size:32px;font-weight:700;color:var(--p)">{{ flashPrice }}</span><span style="font-size:16px;text-decoration:line-through;color:#A9BED2">{{ price }}</span></div>
+<button style="min-height:52px;border-radius:10px;border:none;background:var(--p);color:var(--on-p);font-size:18px;font-weight:700;cursor:pointer">{{ t.buyNow }}</button>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isP10 }}" hint-placeholder-val="{{ false }}">
+<section style="padding:12px;display:flex;flex-direction:column;gap:12px">
+<div style="border-radius:12px;overflow:hidden;border:1px solid var(--bd);aspect-ratio:16/9;background:var(--su2);box-shadow:var(--sh)">
+<img src="{{ heroUrl }}" alt="{{ p.title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"/>
+</div>
+<div style="display:flex;gap:6px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4"><div style="{{ s.st }}"></div></sc-for>
+</div>
+<p style="margin:0;font-size:16px;color:var(--tx2)">{{ stepLabel }}</p>
+<h2 style="margin:0;font-size:22px;font-weight:700">{{ stepTitle }}</h2>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ stepOpts }}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.on }}" style="{{ o.st }}">
+<span style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start"><strong style="font-size:16px;font-weight:500">{{ o.label }}</strong><span style="font-size:16px;color:var(--tx2)">{{ o.desc }}</span></span>
+<strong style="font-size:16px;font-weight:700">{{ o.delta }}</strong>
+</button>
+</sc-for>
+</div>
+<div style="background:var(--s);color:#fff;border-radius:12px;padding:16px">
+<p style="margin:0;font-size:16px;color:#A9BED2">{{ t.yourConfig }}</p>
+<sc-for list="{{ configSummary }}" as="c" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12)"><span style="font-size:16px;color:#C6D5E3">{{ c.k }}</span><span style="font-size:16px;font-weight:500">{{ c.v }}</span></div>
+</sc-for>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span style="font-size:16px">{{ t.total }}</span><strong style="font-size:26px;font-weight:700;color:var(--p)">{{ configTotal }}</strong></div>
+</div>
+<div style="display:flex;gap:10px">
+<button onClick="{{ prevStep }}" style="flex:1;min-height:52px;border-radius:10px;border:1px solid var(--bd);background:var(--su);color:var(--tx);font-size:16px;font-weight:500;cursor:pointer">{{ t.back }}</button>
+<button onClick="{{ nextStep }}" style="flex:2;min-height:52px;border-radius:10px;border:none;background:var(--p);color:var(--on-p);font-size:16px;font-weight:700;cursor:pointer">{{ t.next }}</button>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isP11 }}" hint-placeholder-val="{{ false }}">
+<section style="padding:12px;display:flex;flex-direction:column;gap:12px">
+<div style="border-radius:12px;overflow:hidden;border:1px solid var(--bd);aspect-ratio:16/9;background:var(--su2);box-shadow:var(--sh)">
+<img src="{{ heroUrl }}" alt="{{ p.title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"/>
+</div>
+<div style="background:var(--su);border:1px solid var(--ok);border-radius:12px;padding:16px">
+<div style="display:flex;gap:10px;align-items:center"><span style="width:36px;height:36px;border-radius:10px;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:700">✓</span><div><p style="margin:0;font-size:16px;font-weight:700">{{ t.verifiedSupplier }}</p><p style="margin:2px 0 0;font-size:16px;color:var(--tx2)">{{ t.auditedBy }}</p></div></div>
+</div>
+<div style="background:var(--su);border:1px solid var(--bd);border-radius:12px;padding:16px">
+<h2 style="margin:0 0 14px;font-size:18px;font-weight:700">{{ t.timeline }}</h2>
+<sc-for list="{{ timeline }}" as="e" hint-placeholder-count="5">
+<div style="display:flex;gap:12px">
+<div style="display:flex;flex-direction:column;align-items:center"><span style="{{ e.dotSt }}"></span><span style="flex:1;width:2px;background:var(--bd)"></span></div>
+<div style="padding-bottom:16px"><p style="margin:0;font-size:16px;font-weight:500">{{ e.title }}</p><p style="margin:2px 0 0;font-size:16px;color:var(--tx2)">{{ e.date }} · {{ e.by }}</p></div>
+</div>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<sc-for list="{{ certs }}" as="c" hint-placeholder-count="4">
+<div style="background:var(--su);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px">
+<span style="width:40px;height:40px;border-radius:10px;background:var(--su2);display:grid;place-items:center;font-weight:700;font-size:16px;color:var(--tx2)">{{ c.abbr }}</span>
+<strong style="font-size:16px;font-weight:500">{{ c.name }}</strong>
+<span style="font-size:16px;color:var(--tx2)">{{ c.valid }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isP12 }}" hint-placeholder-val="{{ false }}">
+<section style="padding:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;font-family:Roboto Mono,monospace">
+<div style="grid-column:1/-1;background:var(--s);color:#fff;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+<span style="display:flex;align-items:center;gap:10px;min-width:0"><span style="width:40px;height:40px;border-radius:8px;overflow:hidden;flex:0 0 auto;background:#0d1e30"><img src="{{ cardThumb }}" alt="{{ p.title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"/></span><span style="font-size:16px;font-weight:500">SKU ZX-9400 · {{ p.seller }}</span></span>
+<span style="font-size:16px;color:var(--p);font-weight:700">{{ price }}</span>
+</div>
+<sc-for list="{{ dense }}" as="d" hint-placeholder-count="12">
+<div style="background:var(--su);border:1px solid var(--bd);border-radius:12px;padding:10px">
+<div style="font-size:16px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ d.k }}</div>
+<div style="font-size:18px;font-weight:700;margin-top:2px">{{ d.v }}</div>
+</div>
+</sc-for>
+<div style="grid-column:1/-1;background:var(--su2);border-radius:12px;padding:10px;display:flex;gap:10px;flex-wrap:wrap;font-size:16px;color:var(--tx2)">
+<span><kbd style="font-weight:500;color:var(--tx)">B</kbd> {{ t.addCart }}</span>
+<span><kbd style="font-weight:500;color:var(--tx)">C</kbd> {{ t.compare }}</span>
+<span><kbd style="font-weight:500;color:var(--tx)">/</kbd> {{ t.search }}</span>
+</div>
+</section>
+</sc-if>
+
+<section style="padding:0 12px 16px">
+<h2 style="margin:16px 0 10px;font-size:18px;font-weight:700">{{ t.similar }}</h2>
+<div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px">
+<sc-for list="{{ similar }}" as="s" hint-placeholder-count="5">
+<div style="flex:0 0 150px;background:var(--su);border:1px solid var(--bd);border-radius:12px;padding:10px;box-shadow:var(--sh)">
+<div style="aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--su2);margin-bottom:8px"><img src="{{ s.img }}" alt="{{ s.name }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"/></div>
+<p style="margin:0;font-size:16px;line-height:1.35;height:44px;overflow:hidden">{{ s.name }}</p>
+<p style="margin:6px 0 0;font-size:18px;font-weight:700">{{ s.price }}</p>
+<p style="margin:2px 0 0;font-size:16px;color:var(--tx2)">★ {{ s.rating }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+</main>
+
+<footer style="background:var(--s);color:#DCE7F1">
+<div style="display:flex;gap:10px;overflow-x:auto;padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.12)">
+<sc-for list="{{ trust }}" as="tr" hint-placeholder-count="4">
+<div style="flex:0 0 auto;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.06);border-radius:10px;padding:10px 12px">
+<span style="font-size:18px;color:var(--p)">{{ tr.i }}</span><span style="font-size:16px;font-weight:500;white-space:nowrap">{{ tr.l }}</span>
+</div>
+</sc-for>
+</div>
+<div style="padding:16px 12px;border-bottom:1px solid rgba(255,255,255,.12)">
+<p style="margin:0 0 10px;font-size:16px;font-weight:500">{{ t.newsletter }}</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<input value="{{ t.emailPh }}" readonly style="flex:1 1 160px;min-width:0;min-height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#DCE7F1;padding:0 16px">
+<button style="min-height:48px;padding:0 18px;border-radius:10px;border:none;background:var(--p);color:var(--on-p);font-weight:700;cursor:pointer">{{ t.subscribe }}</button>
+</div>
+</div>
+<div style="padding:8px 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0">
+<sc-for list="{{ fcols }}" as="col" hint-placeholder-count="5">
+<div style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)">
+<p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#fff">{{ col.h }}</p>
+<sc-for list="{{ col.items }}" as="it" hint-placeholder-count="4">
+<p style="margin:0;padding:5px 0;font-size:16px;color:#B9C9DA">{{ it }}</p>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div style="padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.12);display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{ markets }}" as="m" hint-placeholder-count="6">
+<span style="font-size:16px;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px 10px">{{ m }}</span>
+</sc-for>
+</div>
+<div style="padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.12)">
+<p style="margin:0 0 8px;font-size:16px;color:#B9C9DA">{{ t.payments }}</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{ pays }}" as="pm" hint-placeholder-count="6">
+<span style="font-size:16px;font-weight:500;background:#fff;color:#10263D;border-radius:8px;padding:6px 10px">{{ pm }}</span>
+</sc-for>
+</div>
+</div>
+<div style="padding:14px 12px;display:flex;gap:10px;flex-wrap:wrap;font-size:16px;color:#94A9BE">
+<sc-for list="{{ legal }}" as="l" hint-placeholder-count="5"><span>{{ l }}</span></sc-for>
+</div>
+<div style="padding:0 12px 24px;font-size:16px;color:#7E93A8;line-height:1.5">{{ t.copyright }}</div>
+</footer>
+</div>
+
+<div style="{{ ctaSt }}">
+<div style="display:flex;flex-direction:column;min-width:0"><span style="font-size:16px;color:var(--tx2)">{{ t.total }}</span><strong style="font-size:20px;font-weight:700;white-space:nowrap">{{ total }}</strong></div>
+<button onClick="{{ addToCart }}" style="flex:1;min-height:52px;border-radius:10px;border:none;background:var(--p);color:var(--on-p);font-size:16px;font-weight:700;cursor:pointer">{{ ctaLabel }}</button>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:900},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Görünüm&quot;},&quot;locale&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;tr-TR&quot;,&quot;en-US&quot;,&quot;ar-SA&quot;,&quot;de-DE&quot;],&quot;default&quot;:&quot;tr-TR&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Yerelleştirme&quot;},&quot;paradigm&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;min&quot;:1,&quot;max&quot;:12,&quot;default&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Tasarım&quot;},&quot;deviceWidth&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;320&quot;,&quot;390&quot;,&quot;768&quot;,&quot;1280&quot;],&quot;default&quot;:&quot;320&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Görünüm&quot;},&quot;buyerMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;b2c&quot;,&quot;b2b&quot;],&quot;default&quot;:&quot;b2c&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tasarım&quot;}}">
+const RATE = { TRY: 1, USD: 1 / 41.2, EUR: 1 / 47.6, SAR: 1 / 11 };
+const CUR = { 'tr-TR': 'TRY', 'en-US': 'USD', 'ar-SA': 'SAR', 'de-DE': 'EUR' };
+
+const D = {
+  'tr-TR': {
+    shipTo: 'Teslimat', country: 'Türkiye', help: 'Yardım', searchPh: 'Barkod okuyucu, endüstriyel...',
+    home: 'Ana sayfa', crumb1: 'Elektronik', crumb2: 'Barkod & POS', video: 'Video', zoom: 'Yakınlaştır',
+    bestseller: 'ÇOK SATAN', verified: 'Doğrulanmış satıcı', taxNote: 'KDV dahil', tiers: 'Kademeli toptan fiyat',
+    color: 'Renk', qty: 'Adet', total: 'Toplam', delivery: 'Tahmini teslimat', freeShip: 'Ücretsiz kargo',
+    fromCity: 'İzmir deposundan', returns: '30 gün içinde ücretsiz iade', warranty: '24 ay resmi distribütör garantisi',
+    secure: 'Güvenli ödeme & alıcı koruması', customs: 'Gümrük ve vergi tahmini sipariş öncesi gösterilir',
+    contact: 'İletişim', aiTitle: 'Yapay zekâ ürün asistanı', aiPh: 'Ürün hakkında bir şey sor...',
+    specs: 'Teknik özellikler', reviews: 'Değerlendirmeler', similar: 'Benzer ürünler', addCart: 'Sepete ekle',
+    buyNow: 'Hemen al', rfq: 'Teklif iste (RFQ)', sample: 'Numune sipariş et', moq: 'Min. sipariş',
+    leadTime: 'Üretim süresi', days: 'gün', pcs: 'adet', unitPrice: 'Birim fiyat', qtyRange: 'Adet aralığı',
+    tradeDesk: 'TOPTAN İŞLEM MASASI', supplierAudit: 'Tedarikçi denetimi', param: 'Parametre',
+    live: 'CANLI', flashEnds: 'Fırsat bitişine', yourConfig: 'Yapılandırmanız', back: 'Geri', next: 'Devam',
+    verifiedSupplier: 'Doğrulanmış üretici', auditedBy: 'SGS tarafından yerinde denetlendi · 2026',
+    timeline: 'Doğrulama geçmişi', compare: 'Karşılaştır', search: 'Ara',
+    newsletter: 'Kampanyalardan ilk sen haberdar ol', emailPh: 'E-posta adresiniz', subscribe: 'Abone ol',
+    payments: 'Ödeme yöntemleri', copyright: '© 2026 Anadolu Marketplace A.Ş. · Mersis 0123456789 · ETBIS kayıtlıdır. Tüm fiyatlar KDV dahildir.',
+    tabs: ['Genel', 'Özellikler', 'Fiyat', 'Yorumlar', 'Kargo'],
+    depts: ['Elektronik', 'Endüstriyel', 'Ofis', 'Bilgisayar', 'Otomasyon', 'Kampanyalar'],
+    aiChips: ['Depo için uygun mu?', 'Pil ömrü?', 'Rakiplerle farkı?', 'Kurulum zor mu?'],
+    aiAns: ['Evet — 2.4GHz + Bluetooth 5.2 ile 100 m menzil, 1.5 m düşme dayanımı ve IP54 koruma depo koşulları için tasarlandı.', '4000 mAh batarya ~72 saat sürekli tarama, 3 saatte tam şarj. Şarj standı kutuda.', 'ZX-7200\'e göre %38 daha hızlı kod çözme ve 2.5× daha uzun pil ömrü sunar; fiyat farkı 15 aylık kullanımda amorti eder.', 'Tak-çalıştır: USB alıcıyı takın, 8 saniyede eşleşir. Sürücü gerektirmez.'],
+    aiSummary: '3.128 yorumun analizi: kullanıcılar tarama hızını (%94 olumlu) ve pil ömrünü öne çıkarıyor; en sık eleştiri kablonun kısalığı (%6).',
+    aspects: ['Tarama hızı %94', 'Pil ömrü %91', 'Dayanıklılık %88', 'Kurulum %86', 'Fiyat/performans %83'],
+    stock: 'stokta 2.480 adet', sold: '12 bin+ satıldı', reviewsN: 'değerlendirme',
+    unit: 'adet başına', save: 'tasarruf', yearsOn: 'yıldır üye', resp: 'yanıt oranı'
+  },
+  'en-US': {
+    shipTo: 'Deliver to', country: 'United States', help: 'Help', searchPh: 'Barcode scanner, industrial...',
+    home: 'Home', crumb1: 'Electronics', crumb2: 'Barcode & POS', video: 'Video', zoom: 'Zoom',
+    bestseller: 'BEST SELLER', verified: 'Verified seller', taxNote: 'Tax excluded', tiers: 'Volume pricing',
+    color: 'Color', qty: 'Quantity', total: 'Total', delivery: 'Estimated delivery', freeShip: 'Free shipping',
+    fromCity: 'Ships from İzmir', returns: 'Free returns within 30 days', warranty: '24-month official warranty',
+    secure: 'Secure payment & buyer protection', customs: 'Customs and duties estimated before checkout',
+    contact: 'Contact', aiTitle: 'AI product assistant', aiPh: 'Ask anything about this product...',
+    specs: 'Specifications', reviews: 'Reviews', similar: 'Similar products', addCart: 'Add to cart',
+    buyNow: 'Buy now', rfq: 'Request quote (RFQ)', sample: 'Order sample', moq: 'Min. order',
+    leadTime: 'Lead time', days: 'days', pcs: 'pcs', unitPrice: 'Unit price', qtyRange: 'Quantity range',
+    tradeDesk: 'WHOLESALE TRADE DESK', supplierAudit: 'Supplier audit', param: 'Parameter',
+    live: 'LIVE', flashEnds: 'Deal ends in', yourConfig: 'Your configuration', back: 'Back', next: 'Continue',
+    verifiedSupplier: 'Verified manufacturer', auditedBy: 'On-site audited by SGS · 2026',
+    timeline: 'Verification history', compare: 'Compare', search: 'Search',
+    newsletter: 'Be first to hear about deals', emailPh: 'Your email address', subscribe: 'Subscribe',
+    payments: 'Payment methods', copyright: '© 2026 Anadolu Marketplace Inc. · Reg. 0123456789 · Prices exclude US sales tax.',
+    tabs: ['Overview', 'Specs', 'Pricing', 'Reviews', 'Shipping'],
+    depts: ['Electronics', 'Industrial', 'Office', 'Computers', 'Automation', 'Deals'],
+    aiChips: ['Good for warehouses?', 'Battery life?', 'vs competitors?', 'Hard to set up?'],
+    aiAns: ['Yes — 2.4GHz + Bluetooth 5.2 with 100 m range, 1.5 m drop rating and IP54 sealing, built for warehouse floors.', '4000 mAh battery gives ~72 h of continuous scanning, full charge in 3 h. Charging cradle included.', '38% faster decoding and 2.5× the battery life of the ZX-7200; the price gap pays back within 15 months.', 'Plug and play: insert the USB receiver, pairs in 8 seconds. No drivers required.'],
+    aiSummary: 'Across 3,128 reviews: buyers highlight scan speed (94% positive) and battery life; the most common complaint is cable length (6%).',
+    aspects: ['Scan speed 94%', 'Battery 91%', 'Durability 88%', 'Setup 86%', 'Value 83%'],
+    stock: '2,480 in stock', sold: '12k+ sold', reviewsN: 'reviews',
+    unit: 'per unit', save: 'saved', yearsOn: 'years member', resp: 'response rate'
+  },
+  'ar-SA': {
+    shipTo: 'التوصيل إلى', country: 'السعودية', help: 'مساعدة', searchPh: 'قارئ باركود صناعي...',
+    home: 'الرئيسية', crumb1: 'إلكترونيات', crumb2: 'باركود ونقاط بيع', video: 'فيديو', zoom: 'تكبير',
+    bestseller: 'الأكثر مبيعاً', verified: 'بائع موثّق', taxNote: 'شامل الضريبة', tiers: 'تسعير الجملة',
+    color: 'اللون', qty: 'الكمية', total: 'الإجمالي', delivery: 'التوصيل المتوقع', freeShip: 'شحن مجاني',
+    fromCity: 'يُشحن من إزمير', returns: 'إرجاع مجاني خلال 30 يوماً', warranty: 'ضمان رسمي 24 شهراً',
+    secure: 'دفع آمن وحماية المشتري', customs: 'تقدير الجمارك والرسوم قبل الدفع',
+    contact: 'تواصل', aiTitle: 'مساعد المنتج الذكي', aiPh: 'اسأل عن المنتج...',
+    specs: 'المواصفات', reviews: 'التقييمات', similar: 'منتجات مشابهة', addCart: 'أضف إلى السلة',
+    buyNow: 'اشترِ الآن', rfq: 'اطلب عرض سعر', sample: 'اطلب عينة', moq: 'أقل كمية',
+    leadTime: 'مدة الإنتاج', days: 'يوم', pcs: 'قطعة', unitPrice: 'سعر الوحدة', qtyRange: 'نطاق الكمية',
+    tradeDesk: 'مكتب تجارة الجملة', supplierAudit: 'تدقيق المورّد', param: 'المعيار',
+    live: 'مباشر', flashEnds: 'ينتهي العرض خلال', yourConfig: 'تهيئتك', back: 'رجوع', next: 'متابعة',
+    verifiedSupplier: 'مُصنّع موثّق', auditedBy: 'تدقيق ميداني من SGS · 2026',
+    timeline: 'سجل التحقق', compare: 'قارن', search: 'بحث',
+    newsletter: 'كن أول من يعرف العروض', emailPh: 'بريدك الإلكتروني', subscribe: 'اشترك',
+    payments: 'طرق الدفع', copyright: '© 2026 أنادولو ماركتبليس · جميع الأسعار شاملة ضريبة القيمة المضافة.',
+    tabs: ['نظرة عامة', 'المواصفات', 'السعر', 'التقييمات', 'الشحن'],
+    depts: ['إلكترونيات', 'صناعي', 'مكتبي', 'حاسبات', 'أتمتة', 'عروض'],
+    aiChips: ['مناسب للمستودعات؟', 'عمر البطارية؟', 'مقارنة بالمنافسين؟', 'هل التركيب صعب؟'],
+    aiAns: ['نعم — اتصال 2.4GHz وبلوتوث 5.2 بمدى 100 م، تحمّل السقوط 1.5 م وحماية IP54.', 'بطارية 4000 مللي أمبير تدوم نحو 72 ساعة مسح متواصل، وتُشحن خلال 3 ساعات.', 'أسرع بنسبة 38% من ZX-7200 وبطارية أطول 2.5 مرة؛ يعوّض الفرق خلال 15 شهراً.', 'التشغيل فوري: أدخل مستقبل USB ويقترن خلال 8 ثوانٍ دون تعريفات.'],
+    aiSummary: 'تحليل 3128 تقييماً: يبرز المشترون سرعة المسح (94% إيجابي) وعمر البطارية؛ الشكوى الأكثر تكراراً قِصَر الكابل (6%).',
+    aspects: ['سرعة المسح 94%', 'البطارية 91%', 'المتانة 88%', 'التركيب 86%', 'القيمة 83%'],
+    stock: '2,480 متوفر', sold: 'أكثر من 12 ألف مبيع', reviewsN: 'تقييم',
+    unit: 'للوحدة', save: 'توفير', yearsOn: 'سنوات عضوية', resp: 'معدل الرد'
+  },
+  'de-DE': {
+    shipTo: 'Lieferung nach', country: 'Deutschland', help: 'Hilfe', searchPh: 'Barcodescanner, industriell...',
+    home: 'Startseite', crumb1: 'Elektronik', crumb2: 'Barcode & Kasse', video: 'Video', zoom: 'Vergrößern',
+    bestseller: 'BESTSELLER', verified: 'Verifizierter Händler', taxNote: 'inkl. MwSt.', tiers: 'Mengenstaffelpreise',
+    color: 'Farbe', qty: 'Menge', total: 'Gesamtsumme', delivery: 'Voraussichtliche Lieferung', freeShip: 'Kostenloser Versand',
+    fromCity: 'Versand aus İzmir', returns: 'Kostenlose Rücksendung binnen 30 Tagen', warranty: '24 Monate Herstellergarantie',
+    secure: 'Sichere Zahlung & Käuferschutz', customs: 'Zoll und Einfuhrabgaben werden vorab geschätzt',
+    contact: 'Kontakt', aiTitle: 'KI-Produktassistent', aiPh: 'Frag etwas über das Produkt...',
+    specs: 'Technische Daten', reviews: 'Bewertungen', similar: 'Ähnliche Produkte', addCart: 'In den Warenkorb',
+    buyNow: 'Jetzt kaufen', rfq: 'Angebot anfordern', sample: 'Muster bestellen', moq: 'Mindestbestellmenge',
+    leadTime: 'Produktionszeit', days: 'Tage', pcs: 'Stk.', unitPrice: 'Stückpreis', qtyRange: 'Mengenbereich',
+    tradeDesk: 'GROSSHANDELS-DESK', supplierAudit: 'Lieferantenaudit', param: 'Parameter',
+    live: 'LIVE', flashEnds: 'Angebot endet in', yourConfig: 'Ihre Konfiguration', back: 'Zurück', next: 'Weiter',
+    verifiedSupplier: 'Verifizierter Hersteller', auditedBy: 'Vor-Ort-Audit durch SGS · 2026',
+    timeline: 'Prüfhistorie', compare: 'Vergleichen', search: 'Suchen',
+    newsletter: 'Erfahren Sie Angebote als Erste', emailPh: 'Ihre E-Mail-Adresse', subscribe: 'Abonnieren',
+    payments: 'Zahlungsarten', copyright: '© 2026 Anadolu Marketplace GmbH · HRB 0123456789 · Alle Preise inkl. gesetzlicher MwSt.',
+    tabs: ['Übersicht', 'Daten', 'Preise', 'Bewertungen', 'Versand'],
+    depts: ['Elektronik', 'Industrie', 'Büro', 'Computer', 'Automation', 'Angebote'],
+    aiChips: ['Für Lager geeignet?', 'Akkulaufzeit?', 'Vs. Wettbewerb?', 'Aufwendige Einrichtung?'],
+    aiAns: ['Ja — 2,4 GHz und Bluetooth 5.2 mit 100 m Reichweite, 1,5 m Fallschutz und IP54.', '4000-mAh-Akku für ca. 72 h Dauerbetrieb, vollständig geladen in 3 Stunden.', '38% schnelleres Decodieren und 2,5× längere Akkulaufzeit als der ZX-7200.', 'Plug and Play: USB-Empfänger einstecken, Kopplung in 8 Sekunden, ohne Treiber.'],
+    aiSummary: 'Auswertung von 3.128 Bewertungen: Scangeschwindigkeit (94% positiv) und Akkulaufzeit überzeugen; häufigster Kritikpunkt ist die Kabellänge (6%).',
+    aspects: ['Scangeschwindigkeit 94%', 'Akku 91%', 'Robustheit 88%', 'Einrichtung 86%', 'Preis-Leistung 83%'],
+    stock: '2.480 auf Lager', sold: '12 Tsd.+ verkauft', reviewsN: 'Bewertungen',
+    unit: 'pro Stück', save: 'gespart', yearsOn: 'Jahre Mitglied', resp: 'Antwortrate'
+  }
+};
+
+const PARA = [
+  ['01', 'Classic Marketplace'], ['02', 'B2B Trade Desk'], ['03', 'Story Scroll'], ['04', 'Spec Grid'],
+  ['05', 'Conversational'], ['06', 'Bottom Sheet'], ['07', 'Card Deck'], ['08', 'Split Compare'],
+  ['09', 'Live Commerce'], ['10', 'Configurator'], ['11', 'Trust & Compliance'], ['12', 'Ultra Dense']
+];
+
+const BASE = 1249.9, LIST = 1899;
+const TIERS = [[2, 49, 1249.9], [50, 199, 1129.0], [200, 999, 989.5], [1000, null, 874.0]];
+
+// --- Gerçek medya: Unsplash görselleri + Mixkit ürün videosu + Sketchfab 3D model ---
+const U = 'https://images.unsplash.com/photo-';
+const GAL = [
+  '1726255294277-57c46883bd94', '1595079676601-f1adf5be5dee', '1758543102397-e14b5dfdd8bd',
+  '1758543102367-da8b00ddf4da', '1758542113402-b46079642dc9', '1669101602104-bfa264a17cce'
+];
+const SIM = ['1782712058120-284d8e5be666', '1782712058131-a09b0eaaa4ed', '1782712058166-4ab477a8398d', '1782712058173-9baa54d73798', '1595079676601-f1adf5be5dee'];
+const IMG = (id, w, h) => U + id + '?auto=format&fit=crop&q=80&w=' + w + (h ? '&h=' + h : '');
+const MEDIA = {
+  gallery: GAL,
+  video: 'https://assets.mixkit.co/videos/22994/22994-720.mp4',
+  model3d: 'https://sketchfab.com/models/fecb848c47b14d51b142d7905fc80ac7/embed?autospin=0.3&autostart=1&preload=1&ui_theme=dark&ui_infos=0&ui_watermark=0&ui_stop=0&transparent=1',
+  similar: SIM
+};
+
+class Component extends DCLogic {
+  state = {
+    theme: null, loc: null, p: null, w: null, mode: null,
+    qty: 1, img: 0, media: 'image', variant: 0, tab: 0, ai: -1, sheet: 1, step: 0, group: 0,
+    chat: [], chatCard: false, cfg: [0, 0, 0], sec: 0
+  };
+
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState(s => ({ sec: s.sec + 1 })), 1000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+
+  get theme() { return this.state.theme ?? this.props.theme ?? 'light'; }
+  get loc() { return this.state.loc ?? this.props.locale ?? 'tr-TR'; }
+  get pi() { return this.state.p ?? this.props.paradigm ?? 1; }
+  get w() { return this.state.w ?? this.props.deviceWidth ?? 320; }
+  get mode() { return this.state.mode ?? this.props.buyerMode ?? 'b2c'; }
+
+  fmt(v) {
+    const cur = CUR[this.loc];
+    return new Intl.NumberFormat(this.loc, { style: 'currency', currency: cur, maximumFractionDigits: 2 })
+      .format(v * RATE[cur]);
+  }
+  num(v) { return new Intl.NumberFormat(this.loc).format(v); }
+
+  tierFor(q) { const t = TIERS.find(t => q >= t[0] && (t[1] === null || q <= t[1])); return t ? t[2] : BASE; }
+
+  render_() {}
+
+  renderVals() {
+    const t = D[this.loc], loc = this.loc, rtl = loc === 'ar-SA';
+    const p = this.pi, S = this.state;
+    const qty = Math.max(this.mode === 'b2b' ? 2 : 1, S.qty);
+    const unit = this.tierFor(qty);
+    const chip = (a) => ({ minHeight: 44, padding: '0 14px', borderRadius: 10, cursor: 'pointer', fontSize: 16, whiteSpace: 'nowrap', fontWeight: a ? 700 : 400, border: a ? 'none' : '1px solid rgba(255,255,255,.25)', background: a ? 'var(--p)' : 'transparent', color: a ? 'var(--on-p)' : '#DCE7F1' });
+    const del = new Date(Date.now() + 3 * 864e5);
+
+    return {
+      dir: rtl ? 'rtl' : 'ltr', theme: this.theme, loc, cur: CUR[loc], t,
+      locShort: loc.split('-')[0].toUpperCase(),
+      sep: rtl ? '‹' : '›', arrowPrev: rtl ? '›' : '‹', arrowNext: rtl ? '‹' : '›',
+      stageW: this.w, w: String(this.w),
+      pTitle: PARA[p - 1][0] + ' · ' + PARA[p - 1][1],
+      themeLabel: this.theme === 'light' ? '◐ Dark' : '◑ Light',
+      modeLabel: this.mode === 'b2c' ? 'B2C' : 'B2B',
+      modeBadge: this.mode === 'b2c' ? 'B2C' : 'B2B · ' + t.moq + ' 2',
+      toggleTheme: () => this.setState({ theme: this.theme === 'light' ? 'dark' : 'light' }),
+      toggleMode: () => this.setState({ mode: this.mode === 'b2c' ? 'b2b' : 'b2c', qty: this.mode === 'b2c' ? 2 : 1 }),
+      setLoc: e => this.setState({ loc: e.target.value }),
+      setW: e => this.setState({ w: +e.target.value }),
+      chips: PARA.map(([n, l], i) => ({ label: n, on: () => this.setState({ p: i + 1 }), st: chip(p === i + 1) })),
+      depts: t.depts,
+      tabs: t.tabs.map((l, i) => ({
+        label: l, on: () => this.setState({ tab: i }),
+        st: { minHeight: 46, padding: '0 14px', border: 'none', background: 'transparent', cursor: 'pointer', fontSize: 16, whiteSpace: 'nowrap', fontWeight: S.tab === i ? 700 : 400, color: S.tab === i ? 'var(--tx)' : 'var(--tx2)', boxShadow: S.tab === i ? 'inset 0 -3px 0 var(--p)' : 'none' }
+      })),
+
+      isP1: p === 1, isP2: p === 2, isP3: p === 3, isP4: p === 4, isP5: p === 5, isP6: p === 6,
+      isP7: p === 7, isP8: p === 8, isP9: p === 9, isP10: p === 10, isP11: p === 11, isP12: p === 12,
+
+      p: { title: loc === 'tr-TR' ? 'Endüstriyel Kablosuz 2D Barkod Okuyucu ZX-9400 · IP54 · 100 m Menzil' : loc === 'ar-SA' ? 'قارئ باركود صناعي لاسلكي ثنائي الأبعاد ZX-9400 · IP54 · مدى 100 م' : loc === 'de-DE' ? 'Industrieller kabelloser 2D-Barcodescanner ZX-9400 · IP54 · 100 m Reichweite' : 'Industrial Wireless 2D Barcode Scanner ZX-9400 · IP54 · 100 m Range', rating: new Intl.NumberFormat(loc).format(4.7), seller: 'Anadolu Otomasyon A.Ş.' },
+      price: this.fmt(BASE), listPrice: this.fmt(LIST), discount: 34,
+      total: this.fmt(unit * qty), qty: this.num(qty),
+      reviewsLabel: this.num(3128) + ' ' + t.reviewsN, soldLabel: t.sold, stockLabel: t.stock,
+      unitLabel: t.unit, imgLabel: (S.img + 1) + ' / 6',
+      deliveryDate: new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long' }).format(del),
+      sellerMeta: '8 ' + t.yearsOn + ' · %98 ' + t.resp,
+      inc: () => this.setState(s => ({ qty: (s.qty || 1) + 1 })),
+      dec: () => this.setState(s => ({ qty: Math.max(this.mode === 'b2b' ? 2 : 1, (s.qty || 1) - 1) })),
+      setQty: e => this.setState({ qty: +e.target.value }),
+      prevImg: () => this.setState(s => ({ img: (s.img + 5) % 6, media: 'image' })),
+      nextImg: () => this.setState(s => ({ img: (s.img + 1) % 6, media: 'image' })),
+      thumbs: GAL.map((id, i) => ({
+        label: '', on: () => this.setState({ img: i, media: 'image' }),
+        st: { flex: '0 0 auto', width: 56, height: 56, borderRadius: 10, cursor: 'pointer', backgroundImage: 'url(' + IMG(id, 120, 120) + ')', backgroundSize: 'cover', backgroundPosition: 'center', border: (S.img === i && S.media === 'image') ? '2px solid var(--p-t)' : '1px solid var(--bd)' }
+      })),
+
+      // Medya (görsel / video / 3D) — galeri görüntüleyici
+      TRUE: true,
+      heroUrl: IMG(GAL[S.img % 6], 900, 900),
+      cardThumb: IMG(GAL[0], 160, 160),
+      videoUrl: MEDIA.video, posterUrl: IMG(GAL[0], 900, 900), model3dUrl: MEDIA.model3d,
+      isImg: S.media === 'image', isVideo: S.media === 'video', is3d: S.media === '3d',
+      mediaTabs: [
+        ['image', '⤢ ' + (loc === 'tr-TR' ? 'Görsel' : loc === 'ar-SA' ? 'صورة' : loc === 'de-DE' ? 'Bild' : 'Image')],
+        ['video', '▶ ' + t.video],
+        ['3d', '◈ 3D'],
+        ['360', '↻ 360°']
+      ].map(([k, label]) => ({
+        label, on: () => this.setState({ media: k === '360' ? '3d' : k }),
+        st: { minHeight: 44, padding: '0 14px', display: 'inline-flex', alignItems: 'center', borderRadius: 10, cursor: 'pointer', fontSize: 16, fontWeight: 500, whiteSpace: 'nowrap', border: '1px solid ' + ((S.media === k || (k === '360' && S.media === '3d' && false)) ? 'var(--p)' : 'var(--bd)'), background: (S.media === k) ? 'var(--p)' : 'var(--su2)', color: (S.media === k) ? 'var(--on-p)' : 'var(--tx)' }
+      })),
+      variants: ['Grafit', 'Sarı', 'Beyaz'].map((l, i) => ({
+        label: l, on: () => this.setState({ variant: i }),
+        st: { minHeight: 44, padding: '0 16px', borderRadius: 10, cursor: 'pointer', fontSize: 16, fontWeight: S.variant === i ? 700 : 400, background: S.variant === i ? 'var(--p)' : 'var(--su2)', color: S.variant === i ? 'var(--on-p)' : 'var(--tx)', border: '1px solid ' + (S.variant === i ? 'var(--p)' : 'var(--bd)') }
+      })),
+      variant: ['Grafit', 'Sarı', 'Beyaz'][S.variant],
+      tiers: TIERS.map(([a, b, v]) => {
+        const act = qty >= a && (b === null || qty <= b);
+        return {
+          qty: b === null ? a + '+ ' + t.pcs : a + '–' + b + ' ' + t.pcs, price: this.fmt(v),
+          st: { display: 'flex', justifyContent: 'space-between', padding: '8px 10px', borderRadius: 8, fontSize: 16, background: act ? 'var(--p)' : 'transparent', color: act ? 'var(--on-p)' : 'var(--tx)' },
+          rowSt: { display: 'flex', padding: '12px', borderTop: '1px solid var(--bd)', background: act ? 'var(--p)' : 'transparent', color: act ? 'var(--on-p)' : 'var(--tx)' }
+        };
+      }),
+      aiSummary: t.aiSummary,
+      aiChips: t.aiChips.map((l, i) => ({ label: l, on: () => this.setState({ ai: i }) })),
+      aiAnswer: S.ai >= 0 ? t.aiAns[S.ai] : null,
+      specs: [['Kod tipi', '1D / 2D / QR / DataMatrix'], ['Sensör', 'CMOS 1280×800'], ['Tarama hızı', '350 tarama/sn'], ['Bağlantı', '2.4GHz + Bluetooth 5.2 + USB'], ['Menzil', '100 m açık alan'], ['Batarya', '4000 mAh · ~72 sa'], ['Koruma', 'IP54 · 1.5 m düşme'], ['Ağırlık', '186 g'], ['Çalışma sıcaklığı', '-20°C … +50°C'], ['Sertifika', 'CE · FCC · RoHS · TSE']].map(([k, v]) => ({ k, v })),
+      bars: [[5, 78], [4, 14], [3, 5], [2, 2], [1, 1]].map(([n, pct]) => ({ n: '★' + n, pct: '%' + pct, st: { height: '100%', width: pct + '%', background: 'var(--p)' } })),
+      aspects: t.aspects,
+      reviewList: [
+        { who: 'M. Yıldız', stars: '★★★★★', when: new Intl.RelativeTimeFormat(loc, { numeric: 'auto' }).format(-4, 'day'), text: 'Depoda 3 vardiya kullanıyoruz, tek şarjla 2 gün gidiyor. Kod okuma mesafesi beklediğimden iyi.', mt: '⤳ ' + (loc === 'tr-TR' ? 'Orijinal: Türkçe' : 'Machine translated from Turkish') },
+        { who: 'A. Demir', stars: '★★★★☆', when: new Intl.RelativeTimeFormat(loc, { numeric: 'auto' }).format(-3, 'week'), text: 'Stand kaliteli ama USB kablosu kısa. Onun dışında fiyatına göre çok başarılı.', mt: '⤳ ' + (loc === 'tr-TR' ? 'Orijinal: Türkçe' : 'Machine translated from Turkish') }
+      ],
+
+      moqLabel: '2 ' + t.pcs, tierPrice: this.fmt(unit), tierTotal: this.fmt(unit * qty),
+      savingLabel: unit < BASE ? '▼ ' + this.fmt((BASE - unit) * qty) + ' ' + t.save + ' (%' + Math.round((1 - unit / BASE) * 100) + ')' : '—',
+      audit: [['ISO 9001:2015', '2027-04'], ['Üretim alanı', '12.000 m²'], ['Yıllık kapasite', '480.000 ' + t.pcs], ['İhracat pazarı', '38 ' + (loc === 'tr-TR' ? 'ülke' : 'countries')]].map(([k, v]) => ({ k, v })),
+
+      story: [
+        { kicker: '01 · SPEED', title: loc === 'tr-TR' ? 'Saniyede 350 tarama.' : '350 scans per second.', body: t.aiAns[0], stat: '350/sn', stat2: '%38 ' + (loc === 'tr-TR' ? 'daha hızlı' : 'faster') },
+        { kicker: '02 · ENDURANCE', title: loc === 'tr-TR' ? '72 saat kesintisiz.' : '72 hours, uninterrupted.', body: t.aiAns[1], stat: '4000 mAh', stat2: '72 h' },
+        { kicker: '03 · TOUGH', title: 'IP54 · 1.5 m', body: t.aiAns[3], stat: '-20°C…+50°C', stat2: '186 g' },
+        { kicker: '04 · BUY', title: this.fmt(BASE), body: t.aiSummary, stat: t.freeShip, stat2: t.addCart }
+      ].map((s, i) => ({
+        ...s,
+        st: { scrollSnapAlign: 'start', minHeight: 620, padding: '32px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: i % 2 ? 'var(--su)' : 'var(--bg)', borderBottom: '1px solid var(--bd)' },
+        artSt: { marginTop: 20, height: 200, borderRadius: 12, backgroundImage: 'linear-gradient(180deg,rgba(16,38,61,0) 40%,rgba(16,38,61,.35)),url(' + IMG(GAL[i % GAL.length], 720, 400) + ')', backgroundSize: 'cover', backgroundPosition: 'center', borderInlineStart: '6px solid var(--p)', boxShadow: 'var(--sh)' }
+      })),
+
+      specGroups: [(loc === 'tr-TR' ? 'Tümü' : 'All'), 'Optik', 'Bağlantı', 'Fiziksel'].map((l, i) => ({
+        label: l, on: () => this.setState({ group: i }),
+        st: { minHeight: 44, padding: '0 14px', borderRadius: 10, cursor: 'pointer', fontSize: 16, whiteSpace: 'nowrap', fontWeight: S.group === i ? 700 : 400, border: '1px solid var(--bd)', background: S.group === i ? 'var(--p)' : 'var(--su)', color: S.group === i ? 'var(--on-p)' : 'var(--tx)' }
+      })),
+      grid: [['Sensör', 'CMOS 1280×800', 'CCD 640×480'], ['Tarama/sn', '350', '210'], ['Menzil', '100 m', '35 m'], ['Batarya', '4000 mAh', '1600 mAh'], ['Şarj', '3 sa', '4.5 sa'], ['Koruma', 'IP54', 'IP42'], ['Düşme', '1.5 m', '1.0 m'], ['Ağırlık', '186 g', '204 g'], ['Bluetooth', '5.2', '4.2'], ['Fiyat', this.fmt(BASE), this.fmt(849)]].map(([k, a, b], i) => ({
+        k, a, b, st: { display: 'flex', padding: '10px 10px', gap: 8, background: i % 2 ? 'var(--su2)' : 'transparent' }
+      })),
+      kpis: [['Decode', '350/s', 92], ['Range', '100 m', 88], ['Battery', '72 h', 96], ['Weight', '186 g', 74]].map(([l, v, n]) => ({ l, v, st: { height: '100%', width: n + '%', background: 'var(--p)' } })),
+
+      chat: (S.chat.length ? S.chat : [{ who: 'ai', text: t.aiSummary }]).map(m => ({
+        text: m.text,
+        st: { maxWidth: '86%', alignSelf: m.who === 'ai' ? 'flex-start' : 'flex-end', background: m.who === 'ai' ? 'var(--su)' : 'var(--p)', color: m.who === 'ai' ? 'var(--tx)' : 'var(--on-p)', border: m.who === 'ai' ? '1px solid var(--bd)' : 'none', borderRadius: 12, padding: '12px 14px', fontSize: 16, lineHeight: 1.5, animation: 'fu .24s both' }
+      })),
+      chatCard: S.chatCard,
+      askChips: t.aiChips.map((l, i) => ({
+        label: l, on: () => this.setState(s => ({ chat: [...(s.chat.length ? s.chat : [{ who: 'ai', text: t.aiSummary }]), { who: 'me', text: l }, { who: 'ai', text: t.aiAns[i] }], chatCard: true }))
+      })),
+
+      sheetSt: { position: 'absolute', insetInline: 0, bottom: 0, background: 'var(--su)', borderRadius: '12px 12px 0 0', boxShadow: '0 -4px 24px rgba(0,0,0,.18)', transition: 'transform .32s cubic-bezier(.2,.8,.2,1)', transform: 'translateY(' + [40, 0, -0][S.sheet] + '%)', maxHeight: [300, 420, 520][S.sheet], overflowY: 'auto' },
+      cycleSheet: () => this.setState(s => ({ sheet: (s.sheet + 1) % 3 })),
+      sheetHint: ['▲ ' + (loc === 'tr-TR' ? 'Detaylar için yukarı çek' : 'Drag up for details'), t.freeShip + ' · ' + t.stock, t.warranty][S.sheet],
+      sheetRows: [[t.color, ['Grafit', 'Sarı', 'Beyaz'][S.variant]], [t.qty, this.num(qty)], [t.delivery, new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short' }).format(del)], [t.total, this.fmt(unit * qty)]].map(([k, v]) => ({ k, v })),
+
+      deck: [
+        { n: '01', title: loc === 'tr-TR' ? 'Ürün' : 'Product', body: t.aiSummary, foot: this.fmt(BASE) },
+        { n: '02', title: t.specs, body: 'CMOS 1280×800 · 350/sn · IP54 · 4000 mAh · 186 g', foot: '10 ' + (loc === 'tr-TR' ? 'parametre' : 'params') },
+        { n: '03', title: t.tiers, body: '2–49 · 50–199 · 200–999 · 1000+', foot: this.fmt(874) },
+        { n: '04', title: t.reviews, body: t.aspects.join(' · '), foot: '★ 4,7' },
+        { n: '05', title: t.delivery, body: t.freeShip + ' · ' + t.fromCity + ' · ' + t.returns, foot: t.addCart }
+      ].map((d, i) => ({
+        ...d,
+        st: { flex: '0 0 84%', scrollSnapAlign: 'center', display: 'flex', flexDirection: 'column', minHeight: 420, background: i === 0 ? 'var(--s)' : 'var(--su)', color: i === 0 ? '#fff' : 'var(--tx)', border: '1px solid var(--bd)', borderRadius: 12, padding: 18, boxShadow: 'var(--sh)' },
+        artSt: { marginTop: 14, height: 140, borderRadius: 10, backgroundImage: 'url(' + IMG(GAL[i % GAL.length], 640, 280) + ')', backgroundSize: 'cover', backgroundPosition: 'center', borderInlineStart: '6px solid var(--p)' }
+      })),
+      dots: [0, 1, 2, 3, 4].map(i => ({ st: { width: i === 0 ? 20 : 8, height: 8, borderRadius: 8, background: i === 0 ? 'var(--p)' : 'var(--bd)' } })),
+
+      compare: [
+        { name: 'ZX-9400', price: this.fmt(BASE), badge: loc === 'tr-TR' ? 'Bu ürün' : 'This item', active: true, img: IMG(GAL[0], 420, 420) },
+        { name: 'ZX-7200', price: this.fmt(849), badge: loc === 'tr-TR' ? 'Alternatif' : 'Alternative', active: false, img: IMG(SIM[0], 420, 420) }
+      ].map(c => ({
+        ...c,
+        st: { flex: 1, minWidth: 0, background: 'var(--su)', border: '2px solid ' + (c.active ? 'var(--p)' : 'var(--bd)'), borderRadius: 12, padding: 12 },
+        badgeSt: { display: 'inline-block', marginTop: 8, fontSize: 16, fontWeight: 500, borderRadius: 8, padding: '4px 8px', background: c.active ? 'var(--p)' : 'var(--su2)', color: c.active ? 'var(--on-p)' : 'var(--tx2)' }
+      })),
+      cmpRows: [['Tarama/sn', '350', '210'], ['Menzil', '100 m', '35 m'], ['Batarya', '72 h', '28 h'], ['Koruma', 'IP54', 'IP42'], ['Bluetooth', '5.2', '4.2'], ['Garanti', '24 ay', '12 ay'], ['Ağırlık', '186 g', '204 g']].map(([k, a, b], i) => ({
+        k, a, b, st: { display: 'flex', alignItems: 'center', gap: 8, padding: '12px', borderBottom: '1px solid var(--bd)', background: i % 2 ? 'var(--su2)' : 'var(--su)' }
+      })),
+
+      viewers: '👁 ' + this.num(4128),
+      liveChat: [{ who: 'ayse_k', text: loc === 'tr-TR' ? 'Kaç metre okuyor?' : 'What range?' }, { who: 'mehmet', text: loc === 'tr-TR' ? '3 tane aldım 🔥' : 'Bought 3 🔥' }, { who: 'depo_ist', text: loc === 'tr-TR' ? 'Kargo ne zaman?' : 'When does it ship?' }],
+      countdown: (() => { const r = 5400 - (S.sec % 5400); return [Math.floor(r / 3600), Math.floor(r / 60) % 60, r % 60].map(n => String(n).padStart(2, '0')).join(':'); })(),
+      soldPct: '68% ' + (loc === 'tr-TR' ? 'satıldı · 320 adet kaldı' : 'claimed · 320 left'),
+      flashPrice: this.fmt(999),
+
+      steps: [0, 1, 2, 3].map(i => ({ st: { flex: 1, height: 6, borderRadius: 8, background: i <= S.step ? 'var(--p)' : 'var(--bd)' } })),
+      stepLabel: (loc === 'tr-TR' ? 'Adım ' : 'Step ') + (S.step + 1) + '/4',
+      stepTitle: [t.color, loc === 'tr-TR' ? 'Bağlantı kiti' : 'Connectivity kit', loc === 'tr-TR' ? 'Ek garanti' : 'Extended warranty', loc === 'tr-TR' ? 'Özet' : 'Summary'][S.step],
+      stepOpts: [
+        [['Grafit', 'Standart', '+' + this.fmt(0)], ['Sarı', loc === 'tr-TR' ? 'Yüksek görünürlük' : 'High visibility', '+' + this.fmt(60)], ['Beyaz', loc === 'tr-TR' ? 'Temiz oda' : 'Clean room', '+' + this.fmt(90)]],
+        [['USB-A', loc === 'tr-TR' ? 'Kutuda' : 'In box', '+' + this.fmt(0)], ['USB-C', loc === 'tr-TR' ? 'Modern cihazlar' : 'Modern devices', '+' + this.fmt(120)], ['Dock', loc === 'tr-TR' ? 'Şarj standı' : 'Charging cradle', '+' + this.fmt(240)]],
+        [['24 ' + (loc === 'tr-TR' ? 'ay' : 'mo'), loc === 'tr-TR' ? 'Standart' : 'Standard', '+' + this.fmt(0)], ['36 ' + (loc === 'tr-TR' ? 'ay' : 'mo'), '+12', '+' + this.fmt(180)], ['48 ' + (loc === 'tr-TR' ? 'ay' : 'mo'), '+24', '+' + this.fmt(320)]],
+        [['✓', loc === 'tr-TR' ? 'Yapılandırma tamam' : 'Configuration complete', '']]
+      ][S.step].map(([label, desc, delta], i) => ({
+        label, desc, delta,
+        on: () => this.setState(s => { const c = [...s.cfg]; c[s.step] = i; return { cfg: c }; }),
+        st: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, minHeight: 64, padding: '12px 14px', borderRadius: 12, cursor: 'pointer', background: 'var(--su)', color: 'var(--tx)', border: '2px solid ' + ((S.cfg[S.step] === i && S.step < 3) ? 'var(--p)' : 'var(--bd)') }
+      })),
+      configSummary: [[t.color, ['Grafit', 'Sarı', 'Beyaz'][S.cfg[0]]], [loc === 'tr-TR' ? 'Kit' : 'Kit', ['USB-A', 'USB-C', 'Dock'][S.cfg[1]]], [loc === 'tr-TR' ? 'Garanti' : 'Warranty', ['24', '36', '48'][S.cfg[2]] + ' ' + (loc === 'tr-TR' ? 'ay' : 'mo')]].map(([k, v]) => ({ k, v })),
+      configTotal: this.fmt(BASE + [0, 60, 90][S.cfg[0]] + [0, 120, 240][S.cfg[1]] + [0, 180, 320][S.cfg[2]]),
+      prevStep: () => this.setState(s => ({ step: Math.max(0, s.step - 1) })),
+      nextStep: () => this.setState(s => ({ step: Math.min(3, s.step + 1) })),
+
+      timeline: [['İşletme belgesi doğrulandı', '2019-03-11', 'Ticaret Sicil'], ['Fabrika yerinde denetim', '2021-07-02', 'SGS'], ['ISO 9001:2015 yenilendi', '2024-04-18', 'TÜV'], ['CE / RoHS test raporu', '2025-11-09', 'Intertek'], ['Yıllık uyum taraması', '2026-05-30', 'Anadolu Trust']].map(([title, date, by], i) => ({
+        title, date, by, dotSt: { width: 14, height: 14, borderRadius: 8, background: i === 4 ? 'var(--p)' : 'var(--ok)', flex: '0 0 auto' }
+      })),
+      certs: [['CE', 'CE Uygunluk', '2027-04'], ['ISO', 'ISO 9001:2015', '2027-04'], ['RoHS', 'RoHS 3', '2028-01'], ['TSE', 'TSE Hizmet Yeterlilik', '2026-12']].map(([abbr, name, valid]) => ({ abbr, name, valid: (loc === 'tr-TR' ? 'Geçerlilik ' : 'Valid to ') + valid })),
+
+      dense: [['SKU', 'ZX-9400-GR'], ['GTIN', '8690000123456'], ['Decode', '350/s'], ['Sensor', '1280×800'], ['Range', '100 m'], ['Battery', '4000 mAh'], ['Runtime', '72 h'], ['Charge', '3 h'], ['IP', 'IP54'], ['Drop', '1.5 m'], ['Weight', '186 g'], ['Temp', '-20…50°C'], ['MOQ', '2'], ['Stock', this.num(2480)], ['Lead', '12-18 d'], ['HS Code', '8471.90']].map(([k, v]) => ({ k, v })),
+
+      similar: [['ZX-7200 Kablosuz Okuyucu', 849, '4,4'], ['Sabit Montaj Tarayıcı FX-3', 2249, '4,6'], ['El Terminali PDA-8', 6499, '4,8'], ['Termal Etiket Yazıcı TP-4', 3199, '4,5'], ['Şarj Standı ZX-DOCK', 449, '4,3']].map(([name, v, rating], i) => ({ name, price: this.fmt(v), rating, img: IMG(SIM[i % SIM.length], 300, 300) })),
+
+      trust: [['⛨', t.secure], ['↺', t.returns], ['⛟', t.freeShip], ['✓', t.verified]].map(([i, l]) => ({ i, l })),
+      fcols: [
+        { h: loc === 'tr-TR' ? 'Alışveriş' : 'Shopping', items: [t.similar, t.compare, loc === 'tr-TR' ? 'Kampanyalar' : 'Deals', loc === 'tr-TR' ? 'Hediye kartı' : 'Gift cards'] },
+        { h: loc === 'tr-TR' ? 'Hesabım' : 'Account', items: [loc === 'tr-TR' ? 'Siparişlerim' : 'Orders', loc === 'tr-TR' ? 'İadelerim' : 'Returns', loc === 'tr-TR' ? 'Adreslerim' : 'Addresses', loc === 'tr-TR' ? 'Kurumsal fatura' : 'Business invoice'] },
+        { h: loc === 'tr-TR' ? 'Satıcı' : 'Sell', items: [loc === 'tr-TR' ? 'Satıcı ol' : 'Become a seller', loc === 'tr-TR' ? 'Tedarikçi paneli' : 'Supplier console', 'RFQ', loc === 'tr-TR' ? 'Lojistik' : 'Logistics'] },
+        { h: loc === 'tr-TR' ? 'Kurumsal' : 'Company', items: [loc === 'tr-TR' ? 'Hakkımızda' : 'About', loc === 'tr-TR' ? 'Kariyer' : 'Careers', loc === 'tr-TR' ? 'Basın' : 'Press', loc === 'tr-TR' ? 'Sürdürülebilirlik' : 'Sustainability'] },
+        { h: loc === 'tr-TR' ? 'Yardım' : 'Help', items: [loc === 'tr-TR' ? 'Sipariş takibi' : 'Track order', loc === 'tr-TR' ? 'İade politikası' : 'Return policy', loc === 'tr-TR' ? 'Canlı destek' : 'Live support', 'KVKK'] }
+      ],
+      markets: ['🇹🇷 TR', '🇩🇪 DE', '🇸🇦 SA', '🇺🇸 US', '🇬🇧 UK', '🇦🇪 AE'],
+      pays: ['VISA', 'Mastercard', 'Troy', 'iyzico', 'PayPal', loc === 'tr-TR' ? 'Havale' : 'Wire'],
+      legal: ['KVKK', loc === 'tr-TR' ? 'Çerez tercihleri' : 'Cookie settings', loc === 'tr-TR' ? 'Kullanım koşulları' : 'Terms', 'ETBIS', loc === 'tr-TR' ? 'Mesafeli satış' : 'Distance sales'],
+
+      ctaSt: { position: 'sticky', bottom: 0, zIndex: 80, width: '100%', maxWidth: this.w, display: 'flex', gap: 12, alignItems: 'center', padding: '10px 12px calc(10px + env(safe-area-inset-bottom))', background: 'var(--su)', borderTop: '1px solid var(--bd)', boxShadow: '0 -4px 16px rgba(16,38,61,.10)' },
+      ctaLabel: this.mode === 'b2b' ? t.rfq : t.addCart,
+      addToCart: () => this.setState(s => ({ qty: s.qty }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>
